@@ -1,0 +1,147 @@
+/* ATS-Compliant Resume Stylesheet
+ * - Single-column layout (no tables/grids)
+ * - Standard fonts only (Arial)
+ * - No graphics or images
+ * - No headers/footers
+ */
+
+@page {
+    size: Letter;
+    margin: 0.5in 0.6in;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.4;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+/* Contact Header */
+header {
+    text-align: center;
+    margin-bottom: 10pt;
+    padding-bottom: 6pt;
+    border-bottom: 1pt solid #000;
+}
+
+header h1 {
+    margin: 0 0 4pt 0;
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+}
+
+header .contact {
+    margin: 0;
+    font-size: 9pt;
+    color: #333;
+}
+
+/* Sections */
+section {
+    margin-bottom: 10pt;
+}
+
+section h2 {
+    font-size: 11pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.3pt;
+    border-bottom: 0.5pt solid #666;
+    margin: 0 0 5pt 0;
+    padding-bottom: 2pt;
+}
+
+/* Summary */
+.summary p {
+    margin: 0;
+    text-align: justify;
+}
+
+/* Entry blocks (experience, projects, education) */
+.entry {
+    margin-bottom: 8pt;
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1pt;
+}
+
+.entry-header .title {
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.entry-header .date {
+    font-size: 9pt;
+    white-space: nowrap;
+}
+
+.entry-subheader {
+    font-size: 9.5pt;
+    color: #333;
+    margin-bottom: 2pt;
+}
+
+.entry ul {
+    margin: 2pt 0 0 0;
+    padding-left: 14pt;
+}
+
+.entry li {
+    margin-bottom: 1pt;
+    text-align: justify;
+}
+
+/* Project tech stack */
+.tech-stack {
+    margin: 2pt 0 0 0;
+    font-size: 9pt;
+    color: #333;
+    font-style: italic;
+}
+
+/* Certifications */
+.cert-entry {
+    margin-bottom: 2pt;
+    font-size: 9.5pt;
+}
+
+.cert-name {
+    font-weight: bold;
+}
+
+.cert-issuer,
+.cert-date {
+    color: #333;
+}
+
+/* Skills */
+.skills p {
+    margin: 2pt 0;
+    font-size: 9.5pt;
+}
+
+/* Education honors */
+.honors {
+    margin: 2pt 0 0 0;
+    font-size: 9pt;
+    font-style: italic;
+}
+
+/* Links (for URLs) - plain text for ATS */
+a {
+    color: #000;
+    text-decoration: none;
+}

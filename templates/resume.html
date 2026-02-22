@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ name }} - Resume</title>
+    <style>
+        {{ css }}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>{{ name }}</h1>
+        {% if contact_line %}
+        <p class="contact">{{ contact_line }}</p>
+        {% endif %}
+    </header>
+
+    {% if summary %}
+    <section class="summary">
+        <h2>SUMMARY</h2>
+        <p>{{ summary }}</p>
+    </section>
+    {% endif %}
+
+    {% if experiences %}
+    <section class="experience">
+        <h2>EXPERIENCE</h2>
+        {% for exp in experiences %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="title">{{ exp.title }}</span>
+                <span class="date">{{ exp.date_range }}</span>
+            </div>
+            <div class="entry-subheader">
+                <span class="company">{{ exp.company }}{% if exp.location %} | {{ exp.location }}{% endif %}</span>
+            </div>
+            {% if exp.bullets %}
+            <ul>
+                {% for bullet in exp.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if projects %}
+    <section class="projects">
+        <h2>PROJECTS</h2>
+        {% for proj in projects %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="title">{{ proj.name }}{% if proj.url %} ({{ proj.url }}){% endif %}</span>
+                {% if proj.date %}<span class="date">{{ proj.date }}</span>{% endif %}
+            </div>
+            {% if proj.bullets %}
+            <ul>
+                {% for bullet in proj.bullets %}
+                <li>{{ bullet }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if education %}
+    <section class="education">
+        <h2>EDUCATION</h2>
+        {% for edu in education %}
+        <div class="entry">
+            <div class="entry-header">
+                <span class="title">{{ edu.degree }}</span>
+                <span class="date">{{ edu.graduation_date }}</span>
+            </div>
+            <div class="entry-subheader">
+                <span class="institution">{{ edu.institution }}{% if edu.gpa %} | GPA: {{ edu.gpa }}{% endif %}</span>
+            </div>
+            {% if edu.honors %}
+            <p class="honors">{{ edu.honors | join(", ") }}</p>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if certifications %}
+    <section class="certifications">
+        <h2>CERTIFICATIONS</h2>
+        {% for cert in certifications %}
+        <div class="cert-entry">
+            <span class="cert-name">{{ cert.name }}</span>
+            {% if cert.issuer %}<span class="cert-issuer"> - {{ cert.issuer }}</span>{% endif %}
+            {% if cert.date %}<span class="cert-date"> ({{ cert.date }})</span>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if skills %}
+    <section class="skills">
+        <h2>SKILLS</h2>
+        {% for category, skill_list in skills.items() %}
+        <p><strong>{{ category }}:</strong> {{ skill_list | join(", ") }}</p>
+        {% endfor %}
+    </section>
+    {% endif %}
+</body>
+</html>

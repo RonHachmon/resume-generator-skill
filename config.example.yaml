@@ -1,0 +1,20 @@
+# Resume Optimizer Configuration
+# Copy this file to config.yaml and customize as needed.
+
+# Directory paths (relative to project root)
+paths:
+  profiles_dir: profiles
+  output_dir: output
+  templates_dir: templates
+
+# Quality thresholds for resume review
+# Resume must meet ALL thresholds to pass review
+quality_thresholds:
+  ats_score: 85           # Minimum ATS simulation score (0-100)
+  keyword_coverage: 70    # Minimum keyword match percentage (0-100)
+  content_quality: 75     # Minimum content heuristics score (0-100)
+  match_confidence: 80    # Minimum match confidence score (0-100)
+
+# Review loop settings
+review:
+  max_auto_fix_iterations: 3  # Max auto-fix attempts before escalating to user
